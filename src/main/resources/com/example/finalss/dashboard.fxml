@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.finalss.DashboardController"
+            prefWidth="1280.0" prefHeight="720.0"
+            styleClass="root">
+
+    <!-- Sidebar -->
+    <left>
+        <VBox spacing="20" styleClass="sidebar" prefWidth="250">
+
+            <!-- Top Buttons -->
+            <VBox spacing="10">
+                <Label text="Grade Management" styleClass="sidebar-title" />
+
+                <Button text="Dashboard" styleClass="sidebar-btn">
+                    <graphic>
+                        <ImageView fitWidth="20" fitHeight="20">
+                            <image>
+                                <Image url="@images/dashboard.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+
+                <Button text="Student Records" styleClass="sidebar-btn">
+                    <graphic>
+                        <ImageView fitWidth="20" fitHeight="20">
+                            <image>
+                                <Image url="@images/student_record.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+
+                <Button text="Grade Entry" styleClass="sidebar-btn">
+                    <graphic>
+                        <ImageView fitWidth="20" fitHeight="20">
+                            <image>
+                                <Image url="@images/grades.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+
+                <Button text="Reports" styleClass="sidebar-btn">
+                    <graphic>
+                        <ImageView fitWidth="20" fitHeight="20">
+                            <image>
+                                <Image url="@images/reports.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+
+                <Button text="Settings" styleClass="sidebar-btn">
+                    <graphic>
+                        <ImageView fitWidth="20" fitHeight="20">
+                            <image>
+                                <Image url="@images/settings.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+            </VBox>
+
+            <!-- Spacer pushes bottom items down -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Bottom Section: Teacher info + Logout -->
+            <VBox spacing="10">
+                <!-- Teacher Info -->
+                <HBox styleClass="teacher-info">
+                    <ImageView fitWidth="25" fitHeight="25">
+                        <image>
+                            <Image url="@images/teacher.png"/>
+                        </image>
+                    </ImageView>
+                    <VBox spacing="2">
+                        <Label text="Teacher Name" styleClass="teacher-name"/>
+                        <Label text="teacher@school.edu" styleClass="teacher-email"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Logout Button -->
+                <Button text="Logout" styleClass="logout-btn-flat" fx:id="logoutButton">
+                    <graphic>
+                        <ImageView fitWidth="20" fitHeight="20">
+                            <image>
+                                <Image url="@images/logout.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+            </VBox>
+        </VBox>
+    </left>
+
+
+    <!-- Main Content -->
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true">
+            <VBox spacing="20">
+                <padding>
+                    <Insets top="30" right="30" bottom="30" left="30"/>
+                </padding>
+
+                <Label text="Dashboard" styleClass="dashboard-header" />
+
+                <!-- Cards -->
+                <HBox spacing="20">
+                    <HBox styleClass="card" spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="40" fitHeight="40">
+                            <image>
+                                <Image url="@images/total_students.png"/>
+                            </image>
+                        </ImageView>
+                        <VBox>
+                            <Label text="Total Students" styleClass="card-title" />
+                            <Label text="128" styleClass="card-value" />
+                        </VBox>
+                    </HBox>
+
+                    <HBox styleClass="card" spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="40" fitHeight="40">
+                            <image>
+                                <Image url="@images/class_average.png"/>
+                            </image>
+                        </ImageView>
+                        <VBox>
+                            <Label text="Class Average" styleClass="card-title" />
+                            <Label text="B+ (85.7%)" styleClass="card-value" />
+                        </VBox>
+                    </HBox>
+
+                    <HBox styleClass="card" spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="40" fitHeight="40">
+                            <image>
+                                <Image url="@images/pending_grades.png"/>
+                            </image>
+                        </ImageView>
+                        <VBox>
+                            <Label text="Pending Grades" styleClass="card-title" />
+                            <Label text="23" styleClass="card-value" />
+                        </VBox>
+                    </HBox>
+
+                    <HBox styleClass="card" spacing="10" alignment="CENTER_LEFT">
+                        <ImageView fitWidth="40" fitHeight="40">
+                            <image>
+                                <Image url="@images/upcoming_deadlines.png"/>
+                            </image>
+                        </ImageView>
+                        <VBox>
+                            <Label text="Upcoming Deadlines" styleClass="card-title" />
+                            <Label text="5" styleClass="card-value" />
+                        </VBox>
+                    </HBox>
+                </HBox>
+
+                <HBox spacing="20">
+                    <!-- Recent Grades -->
+                    <VBox styleClass="panel" HBox.hgrow="ALWAYS">
+                        <Label text="Recent Grades" styleClass="panel-title" />
+                        <TableView prefHeight="300">
+                            <columns>
+                                <TableColumn text="Student" prefWidth="150" />
+                                <TableColumn text="Assignment" prefWidth="150" />
+                                <TableColumn text="Grade" prefWidth="80" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <!-- Upcoming Deadlines -->
+                    <VBox styleClass="panel" HBox.hgrow="ALWAYS">
+                        <Label text="Upcoming Deadlines" styleClass="panel-title" />
+                        <VBox spacing="10">
+                            <Label text="Final Exam Grades — June 15, 2023" />
+                            <Label text="Semester Report Cards — June 20, 2023" />
+                            <Label text="Parent-Teacher Conference — June 25, 2023" />
+                            <Label text="Summer School Registration — July 1, 2023" />
+                            <Label text="Curriculum Planning — July 15, 2023" />
+                        </VBox>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
